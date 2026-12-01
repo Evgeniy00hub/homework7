@@ -14,7 +14,6 @@ public class Main {
             System.out.println("Держитесь! Осталось " + (totalDistance - resultDistance) + " метров");
             resultDistance = resultDistance + 500;
         } while (resultDistance < 42195);
-
         System.out.println("Решение задачи 2 с использованием оператора цикла for");
         int allWay = 42195;
         for (int resultWay = 0; resultWay < 42195; resultWay = resultWay + 500) {
