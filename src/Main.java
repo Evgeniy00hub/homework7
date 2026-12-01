@@ -24,19 +24,19 @@ public class Main {
         System.out.println("Задача 3. Решение с использованием цикла while");
         int pricePerDay = 100;      // стоимость платного дня
         int days = 1;                // номер календарного дня
-        int paidDays = 0;           // сколько дней засчитано
+        int paidDays = 0;           // оплаченных дней парковки
         int remainingAmount = 1100; // бюджет пользователя
         while (true) {
-            if (days % 5 == 0) {                     // каждый пятый день бесплатный
+            if (days % 5 == 0) {
                 System.out.println("День " + days + " — парковка бесплатная");
                 paidDays++;
                 days++;
-                continue;                           // пропускаем списание
+                continue;
             }
-            if (remainingAmount < pricePerDay) {    // на платный день денег не хватает
+            if (remainingAmount < pricePerDay) {
                 break;
             }
-            remainingAmount -= pricePerDay;         // списываем за платный день
+            remainingAmount -= pricePerDay;
             paidDays++;
             System.out.println("День " + days + " — списано " + pricePerDay
                     + " ₽, остаток " + remainingAmount);
@@ -45,7 +45,6 @@ public class Main {
 
         System.out.println("Задача 3. Решение с использованием цикла for");
         int priceDay = 100; // стоимость дня парковки
-        //int day = 1; // номер календарного дня
         int daysPark = 0; //оплаченных дней парковки
         int cash = 1100; // бюджет
         for (int day = 1; ; day++) {
@@ -98,5 +97,26 @@ public class Main {
                 totalMoney *= b;
             }
         } while (totalMoney > 0);
+
+        System.out.println("Задача 5.");
+        int charge = 20; // - текущий уровень заряда (начинается с 20%);
+        int minute = 0; // — счетчик времени зарядки;
+        int timeOverheat = 0; // - 2 минуты в состоянии перегрева
+        int overheats = 0; // — количество перегревов.
+        while (charge < 100 && overheats <= 3) {
+            minute++;
+            if (minute % 10 == 0) {
+                overheats++;
+                System.out.println("Перегрев аккумулятора");
+                timeOverheat += 2;
+                if (overheats > 3 || charge == 100) {
+                    System.out.println("Зарядка прекращена. Текущий заряд " + charge + " %");
+                    break;
+                }
+                continue;
+            }
+            charge += 2;
+        }
+        System.out.println("Время зарядки составило " + minute + timeOverheat + " минут");
     }
 }
