@@ -114,7 +114,7 @@ public class Main {
                 }
                 continue;
             }
-            charge += 2;
+            charge = charge + 2;
         }
         System.out.println("Время зарядки составило " + minute + timeOverheat + " минут");
     }
